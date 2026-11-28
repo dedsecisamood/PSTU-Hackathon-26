@@ -70,7 +70,7 @@ export async function setLeadStatus(fd: FormData) {
   revalidatePath("/admin");
 }
 
-// ── Public: "Join the pilot" form on /labs ────────────────
+// ── Public: partner request form on /labs ─────────────────
 const leadSchema = z.object({
   institutionName: z.string().trim().min(2).max(120),
   kind: z.enum(["lab", "clinic", "hospital"]),

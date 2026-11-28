@@ -141,7 +141,7 @@ export async function uploadLabReport(_prev: FormState, fd: FormData): Promise<F
   if (!link) return { error: t.lab.notLinked };
   const p = await patientForLab(parsed.data.patientId);
 
-  // The safety stop from the plan: wrong name, no upload.
+  // Safety stop: wrong name, no upload.
   if (!namesMatch(parsed.data.nameOnReport, p.fullName)) return { error: t.lab.nameMismatch };
 
   const buf = Buffer.from(await file.arrayBuffer());

@@ -5,7 +5,7 @@ export default function Terms() {
   return (
     <article className="container-x max-w-[760px] py-14 sm:py-20 [&_h2]:mt-10 [&_h2]:text-[22px] [&_h2]:font-semibold [&_li]:mt-2 [&_p]:mt-3 [&_p]:text-[16.5px] [&_p]:leading-relaxed [&_p]:text-ink-2 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:text-[16.5px] [&_ul]:text-ink-2">
       <h1 className="h-display text-[40px] sm:text-[48px]">Terms of Use</h1>
-      <p className="!text-muted">Plain-language version. Last updated November 2026.</p>
+      <p className="!text-muted">Last updated November 2026.</p>
 
       <h2>What e-Report is</h2>
       <p>

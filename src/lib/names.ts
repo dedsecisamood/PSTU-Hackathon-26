@@ -1,6 +1,6 @@
 /**
- * Name check before a lab upload (plan §3.4: "the name on the report must match
- * the name on the account, or the upload stops").
+ * Name check before a lab upload: the name on the report must match the name
+ * on the account, or the upload stops.
  *
  * We ignore case, punctuation, extra spaces and common honorifics
  * (Md., Mohammad, Mst., Mrs., Dr. …) because labs write these inconsistently.

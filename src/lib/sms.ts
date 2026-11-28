@@ -3,7 +3,7 @@ import { getDb, schema } from "@/db";
 import { site } from "./site";
 
 /**
- * Every SMS e-Report sends. Rules from the plan (§3.4, §10):
+ * Every SMS e-Report sends. Rules:
  *  - never show a test name or a result
  *  - Bangla SMS holds only 70 characters per part, so keep Bangla short
  */

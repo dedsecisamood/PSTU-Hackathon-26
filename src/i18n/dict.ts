@@ -1,7 +1,7 @@
 /**
  * Every word e-Report says. English first; Bangla mirrors the same keys.
  * Voice: short sentences, plain words, warm but never cute. We speak to a
- * worried patient at a lab counter, not to an investor.
+ * worried patient at a lab counter.
  */
 export const en = {
   meta: {
@@ -25,7 +25,7 @@ export const en = {
     privacy: "Privacy",
     terms: "Terms",
     labLogin: "Lab sign in",
-    madeBy: "Made in Barishal by Team doTs.",
+    madeBy: "Made in Barishal, Bangladesh.",
     notAdvice: "e-Report stores and shares your reports. It does not give medical advice.",
   },
   home: {
@@ -97,8 +97,8 @@ export const en = {
 
     labTitle: "Run a lab or clinic?",
     labBody:
-      "Send reports to patients' phones in seconds, cut paper, and let patients know you are a digital lab. Pilot partners pay nothing for 6 months.",
-    labCta: "Join the pilot",
+      "Send reports to patients' phones in seconds, cut paper, and let patients know you are a digital lab. Your first 6 months are free.",
+    labCta: "Partner with us",
 
     finalTitle: "Start keeping your reports in one place.",
     finalBody: "It takes a minute. All you need is your phone number.",
@@ -109,8 +109,8 @@ export const en = {
     eyebrow: "For diagnostic labs and clinics",
     h1: "Send every report straight to your patient's phone.",
     sub: "A simple web page for your counter. Upload the PDF and the patient gets an SMS in seconds. Nothing to install.",
-    cta: "Join the Barishal pilot",
-    ctaNote: "Pilot partners use e-Report free for 6 months.",
+    cta: "Become a partner lab",
+    ctaNote: "Free for your first 6 months. No setup fee.",
     benefitsTitle: "What changes at your counter",
     benefits: [
       { title: "Less paper and ink", body: "Print only for patients who still want paper. Everyone else gets it on their phone." },
@@ -133,15 +133,15 @@ export const en = {
       "Patients can flag a report as \"not mine\". You'll see it immediately.",
     ],
     pricingTitle: "Simple pricing",
-    pricingSub: "Free for 6 months for pilot partners. After that, choose the plan that suits you.",
+    pricingSub: "Every partner starts with 6 months free. After that, choose the plan that suits you.",
     plans: [
       { name: "Pay per report", price: "from ৳3", unit: "per report", body: "For smaller labs. Pay only for what you send." },
       { name: "Clinic & lab", price: "৳2,000–5,000", unit: "per month", body: "Flat monthly fee. Unlimited uploads for your staff." },
       { name: "Hospital", price: "৳10,000–25,000", unit: "per month", body: "For hospitals and chains with several departments." },
     ],
     pricingNote:
-      "These are our expected prices. We agree the final price with you before your free period ends. No surprise charges.",
-    formTitle: "Join the pilot",
+      "We confirm your plan with you before your free months end. No setup fee, no surprise charges.",
+    formTitle: "Become a partner lab",
     formSub: "Tell us about your lab. We'll call you to set up a short visit and training.",
     form: {
       institutionName: "Lab or clinic name",
@@ -479,7 +479,7 @@ export const bn: Dict = {
     privacy: "গোপনীয়তা",
     terms: "শর্তাবলি",
     labLogin: "ল্যাব সাইন ইন",
-    madeBy: "বরিশালে তৈরি, Team doTs।",
+    madeBy: "বরিশাল, বাংলাদেশে তৈরি।",
     notAdvice: "e-Report আপনার রিপোর্ট রাখে ও শেয়ার করে। এটি কোনো চিকিৎসা পরামর্শ দেয় না।",
   },
   home: {
@@ -551,8 +551,8 @@ export const bn: Dict = {
 
     labTitle: "ল্যাব বা ক্লিনিক চালান?",
     labBody:
-      "সেকেন্ডেই রিপোর্ট পৌঁছে দিন রোগীর ফোনে, কাগজ কমান, রোগীরা জানুক আপনি ডিজিটাল ল্যাব। পাইলট পার্টনারদের ৬ মাস কোনো খরচ নেই।",
-    labCta: "পাইলটে যোগ দিন",
+      "সেকেন্ডেই রিপোর্ট পৌঁছে দিন রোগীর ফোনে, কাগজ কমান, রোগীরা জানুক আপনি ডিজিটাল ল্যাব। প্রথম ৬ মাস সম্পূর্ণ ফ্রি।",
+    labCta: "পার্টনার হোন",
 
     finalTitle: "আজই সব রিপোর্ট এক জায়গায় রাখা শুরু করুন।",
     finalBody: "এক মিনিট লাগে। শুধু আপনার ফোন নম্বর লাগবে।",
@@ -563,8 +563,8 @@ export const bn: Dict = {
     eyebrow: "ডায়াগনস্টিক ল্যাব ও ক্লিনিকের জন্য",
     h1: "প্রতিটি রিপোর্ট সরাসরি রোগীর ফোনে।",
     sub: "কাউন্টারের জন্য একটি সহজ ওয়েব পেজ। PDF আপলোড করুন, সেকেন্ডেই রোগী SMS পাবেন। কিছু ইনস্টল করতে হবে না।",
-    cta: "বরিশাল পাইলটে যোগ দিন",
-    ctaNote: "পাইলট পার্টনাররা ৬ মাস ফ্রি ব্যবহার করবেন।",
+    cta: "পার্টনার ল্যাব হোন",
+    ctaNote: "প্রথম ৬ মাস ফ্রি। কোনো সেটআপ ফি নেই।",
     benefitsTitle: "আপনার কাউন্টারে যা বদলাবে",
     benefits: [
       { title: "কম কাগজ, কম কালি", body: "যাঁরা কাগজ চান শুধু তাঁদের জন্য প্রিন্ট। বাকিরা পাবেন ফোনে।" },
@@ -587,15 +587,15 @@ export const bn: Dict = {
       "রোগী \"আমার না\" চিহ্ন দিতে পারেন। আপনি সঙ্গে সঙ্গে দেখবেন।",
     ],
     pricingTitle: "সহজ মূল্য",
-    pricingSub: "পাইলট পার্টনারদের জন্য ৬ মাস ফ্রি। এরপর আপনার সুবিধামতো প্ল্যান বেছে নিন।",
+    pricingSub: "প্রতিটি পার্টনার শুরু করে ৬ মাস ফ্রি দিয়ে। এরপর আপনার সুবিধামতো প্ল্যান বেছে নিন।",
     plans: [
       { name: "রিপোর্টপ্রতি", price: "৳৩ থেকে", unit: "প্রতি রিপোর্ট", body: "ছোট ল্যাবের জন্য। যত রিপোর্ট পাঠাবেন, তত খরচ।" },
       { name: "ক্লিনিক ও ল্যাব", price: "৳২,০০০–৫,০০০", unit: "প্রতি মাস", body: "নির্দিষ্ট মাসিক ফি। স্টাফরা যত খুশি আপলোড করবেন।" },
       { name: "হাসপাতাল", price: "৳১০,০০০–২৫,০০০", unit: "প্রতি মাস", body: "একাধিক বিভাগসহ হাসপাতাল ও চেইনের জন্য।" },
     ],
     pricingNote:
-      "এগুলো আমাদের প্রত্যাশিত মূল্য। ফ্রি সময় শেষ হওয়ার আগে আপনার সাথে আলোচনা করে চূড়ান্ত মূল্য ঠিক হবে। হঠাৎ কোনো চার্জ নেই।",
-    formTitle: "পাইলটে যোগ দিন",
+      "ফ্রি মাসগুলো শেষ হওয়ার আগে আপনার সাথে কথা বলে প্ল্যান ঠিক করা হবে। কোনো সেটআপ ফি নেই, হঠাৎ কোনো চার্জ নেই।",
+    formTitle: "পার্টনার ল্যাব হোন",
     formSub: "আপনার ল্যাব সম্পর্কে জানান। ছোট একটা ভিজিট ও ট্রেনিং ঠিক করতে আমরা ফোন করব।",
     form: {
       institutionName: "ল্যাব বা ক্লিনিকের নাম",

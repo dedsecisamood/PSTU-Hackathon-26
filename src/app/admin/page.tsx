@@ -49,7 +49,7 @@ export default async function Admin() {
   const kpis = [
     ["Patients", String(patients.n)],
     ["Lab reports sent", String(labDocs.n)],
-    ["Patients who opened a report", pct(opened.n, withLabReport[0]?.n ?? 0), "Check 2 target: ≥ 70%"],
+    ["Patients who opened a report", pct(opened.n, withLabReport[0]?.n ?? 0), "Target: 70% or more"],
     ["Card scans", String(scans.n)],
     ["SMS segments sent", String(sms.n)],
     ["Reports flagged “not mine”", String(disputed.n), "Must be 0 unresolved"],
@@ -108,7 +108,7 @@ export default async function Admin() {
                       <form action={setInstitutionStatus} className="flex items-center gap-2">
                         <input type="hidden" name="id" value={inst.id} />
                         <select name="status" defaultValue={inst.status} className="rounded-lg border border-line bg-white px-2 py-1 text-[13.5px]">
-                          <option value="pilot">pilot</option>
+                          <option value="pilot">free period</option>
                           <option value="active">active</option>
                           <option value="paused">paused</option>
                         </select>
@@ -133,7 +133,7 @@ export default async function Admin() {
 
         <section>
           <h2 className="mb-2 px-1 text-[13px] font-semibold uppercase tracking-wider text-muted">
-            Pilot requests from <Link href="/labs" className="text-brand">/labs</Link>
+            Partner requests from <Link href="/labs" className="text-brand">/labs</Link>
           </h2>
           <ul className="card divide-y divide-hair overflow-hidden">
             {leads.map((l) => (

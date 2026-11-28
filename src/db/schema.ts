@@ -14,7 +14,7 @@ import {
 
 const now = () => timestamp({ withTimezone: true }).notNull().defaultNow();
 
-/** A person with an e-Report ID. One phone can hold up to 3 patients (plan §3.4). */
+/** A person with an e-Report ID. One phone can hold up to 3 patients. */
 export const patients = pgTable(
   "patients",
   {

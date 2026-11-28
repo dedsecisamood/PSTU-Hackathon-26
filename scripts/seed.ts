@@ -2,7 +2,7 @@
  * Seed data.
  *   npm run seed:admin   → creates the first admin from ADMIN_EMAIL / ADMIN_PASSWORD
  *   npm run seed:demo    → adds a demo lab, staff and a patient with DUMMY reports
- *                          (for the prototype stage; never run against real data)
+ *                          (local development only; never run against real data)
  */
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "../src/db";

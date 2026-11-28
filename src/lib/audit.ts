@@ -4,7 +4,7 @@ import { requestFingerprint } from "./session";
 
 type Entry = Omit<typeof schema.accessLogs.$inferInsert, "id" | "createdAt" | "ipHash" | "userAgent">;
 
-/** Every view and every change to a patient's record is written here (plan §3.3). */
+/** Every view and every change to a patient's record is written here. */
 export async function logAccess(entry: Entry) {
   const { ipHash, userAgent } = await requestFingerprint();
   const db = await getDb();
