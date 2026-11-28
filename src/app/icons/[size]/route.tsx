@@ -1,0 +1,10 @@
+import { appIcon } from "@/lib/icon-image";
+
+export function generateStaticParams() {
+  return [{ size: "192" }, { size: "512" }];
+}
+
+export async function GET(_req: Request, { params }: { params: Promise<{ size: string }> }) {
+  const { size } = await params;
+  return appIcon(size === "512" ? 512 : 192);
+}

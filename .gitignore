@@ -1,5 +1,15 @@
 node_modules
+.next
+out
+build
 .env
+.env.local
+.env.*.local
+*.tsbuildinfo
+next-env.d.ts
+
+# Local data — never commit patient files or databases
+/data
 *.db
 *.db-wal
 *.db-shm
