@@ -11,6 +11,8 @@ export default async function MorePage() {
   const m = t.app.more;
   const { patient, phone } = await requirePatient();
   const items: { href: string; label: string; icon: IconName; tone?: string }[] = [
+    { href: "/app/trends", label: m.trends, icon: "trend" },
+    { href: "/app/reminders", label: m.reminders, icon: "bell" },
     { href: "/app/activity", label: m.activity, icon: "eye" },
     { href: "/app/emergency", label: m.emergency, icon: "heart", tone: "text-heart" },
     { href: "/app/people", label: m.people, icon: "family" },

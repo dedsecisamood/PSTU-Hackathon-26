@@ -24,6 +24,10 @@ export const smsTemplates = {
     lang === "bn"
       ? `আপনার রিপোর্ট তৈরি। দেখুন: ${host()}/app`
       : `e-Report: Your report is ready. Open it at ${host()}/app`,
+  reminderDue: (lang: Lang) =>
+    lang === "bn"
+      ? `আপনার পরবর্তী টেস্টের সময় হয়েছে। দেখুন: ${host()}/app`
+      : `e-Report: A test you planned is due soon. Details in your app: ${host()}/app`,
   doctorCode: (code: string, lang: Lang) =>
     lang === "bn"
       ? `ডাক্তার রিপোর্ট দেখতে চান। কোড ${code}। শুধু ডাক্তারকে দিন।`

@@ -5,6 +5,8 @@ import { confirmLink, sendLinkCode, uploadLabReport, type FormState } from "@/ap
 import { SubmitButton } from "@/components/forms";
 import { Notice } from "@/components/ui";
 import type { Dict } from "@/i18n/dict";
+import { ResultRows } from "@/components/ResultRows";
+import { MAX_RESULTS_PER_REPORT } from "@/lib/analytes";
 
 export function LinkForms({ t, patientId }: { t: Dict["lab"]; patientId: string }) {
   const [sent, send] = useActionState<FormState, FormData>(sendLinkCode, {});
@@ -78,6 +80,34 @@ export function UploadForm({ t, patientId }: { t: Dict["lab"]; patientId: string
           <input name="reportDate" type="date" required max={today} defaultValue={today} className="field-input" />
         </label>
       </div>
+      <details className="group rounded-2xl bg-panel p-4">
+        <summary className="cursor-pointer list-none text-[15.5px] font-semibold">
+          <span className="mr-1 inline-block transition group-open:rotate-90">›</span> {t.resultsTitle}
+        </summary>
+        <p className="mb-3 mt-1 text-[13.5px] leading-relaxed text-muted">{t.resultsSub}</p>
+        <ResultRows count={MAX_RESULTS_PER_REPORT} t={t} />
+      </details>
+      <fieldset>
+        <legend className="field-label">{t.nextDue}</legend>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {(
+            [
+              ["", t.noReminder],
+              ["1", t.in1],
+              ["3", t.in3],
+              ["6", t.in6],
+            ] as const
+          ).map(([v, label]) => (
+            <label key={v}>
+              <input type="radio" name="nextDue" value={v} defaultChecked={v === ""} className="peer sr-only" />
+              <span className="flex h-11 cursor-pointer items-center justify-center rounded-xl border border-line text-[14.5px] transition peer-checked:border-brand peer-checked:bg-brand-50 peer-checked:font-semibold peer-checked:text-brand-600 peer-focus-visible:ring-4 peer-focus-visible:ring-brand/20">
+                {label}
+              </span>
+            </label>
+          ))}
+        </div>
+        <p className="mt-1.5 text-[13px] text-muted">{t.nextDueHint}</p>
+      </fieldset>
       {state.error && <Notice tone={state.ok ? "warn" : "error"}>{state.error}</Notice>}
       {state.ok && state.info && <Notice tone="ok">✓ {state.info}</Notice>}
       <SubmitButton pending={t.sending}>{t.send}</SubmitButton>

@@ -16,6 +16,8 @@ import { createPatient, makeRoomIfAllowed, notifyReportReady } from "@/lib/recor
 import { MAX_FILE_BYTES, saveFile, sniffMime } from "@/lib/storage";
 import { namesMatch } from "@/lib/names";
 import { normalizePhone } from "@/lib/phone";
+import { readResultRows } from "@/lib/analytes";
+import { addMonths, dhakaToday } from "@/lib/reminders";
 
 export type FormState = { error?: string; info?: string; ok?: boolean };
 
@@ -144,6 +146,10 @@ export async function uploadLabReport(_prev: FormState, fd: FormData): Promise<F
   // Safety stop: wrong name, no upload.
   if (!namesMatch(parsed.data.nameOnReport, p.fullName)) return { error: t.lab.nameMismatch };
 
+  const results = readResultRows(fd);
+  if (results.error) return { error: t.lab.resultsInvalid };
+  const nextDue = String(fd.get("nextDue") || "");
+
   const buf = Buffer.from(await file.arrayBuffer());
   if (sniffMime(buf) !== "application/pdf") return { error: t.lab.pdfOnly };
 
@@ -166,6 +172,20 @@ export async function uploadLabReport(_prev: FormState, fd: FormData): Promise<F
       sizeBytes: buf.length,
     })
     .returning();
+  if (results.rows.length > 0) {
+    await db.insert(schema.results).values(
+      results.rows.map((r) => ({ ...r, documentId: doc.id, patientId: p.id, takenOn: doc.reportDate, enteredBy: "lab" as const })),
+    );
+  }
+  if (nextDue === "1" || nextDue === "3" || nextDue === "6") {
+    await db.insert(schema.reminders).values({
+      patientId: p.id,
+      title: parsed.data.title,
+      dueOn: addMonths(dhakaToday(), Number(nextDue)),
+      createdBy: "lab",
+      institutionId: institution.id,
+    });
+  }
   await logAccess({ patientId: p.id, actor: "lab", actorLabel: institution.name, action: "upload", documentId: doc.id });
   const smsOk = await notifyReportReady(p, doc.id);
   revalidatePath("/lab");

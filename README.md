@@ -7,8 +7,8 @@ A patient-owned health record for Bangladesh. Lab reports reach the patient's ph
 | Who | Where | What they can do |
 |---|---|---|
 | Public | `/`, `/labs`, `/help`, `/privacy`, `/terms` | Website in English with a Bangla toggle. Labs can request to become partners. |
-| Patient | `/login` → `/app` | Sign in with phone + SMS code (no NID). Up to 3 people per number. See every report, add photos/PDFs (blurry photos are refused), keep-forever, delete, "not mine", free plan of 20 documents with optional auto-cleanup, emergency information with per-field on/off, QR card (print, preview, block and replace), doctor share codes, "Who saw my record" log, delete account. |
-| Lab / clinic staff | `/lab/login` → `/lab` | Find a patient by phone or e-Report ID. First visit: link with a code from the patient's SMS. Create an ID at the counter (with consent) for people without smartphones. Upload a PDF. **The upload stops if the name on the report doesn't match the account.** Print the QR card. Stats: reports this month, % opened. Managers add/disable staff. |
+| Patient | `/login` → `/app` | Sign in with phone + SMS code (no NID). Up to 3 people per number. See every report, add photos/PDFs (blurry photos are refused), keep-forever, delete, "not mine", free plan of 20 documents with optional auto-cleanup, emergency information with per-field on/off, QR card (print, preview, block and replace), doctor share codes, **test trends** (charts of repeat results such as HbA1c), **SMS reminders** for the next test, **send one report by link** (expires after 1 or 7 days, every open logged), "Who saw my record" log, delete account. |
+| Lab / clinic staff | `/lab/login` → `/lab` | Find a patient by phone or e-Report ID. First visit: link with a code from the patient's SMS. Create an ID at the counter (with consent) for people without smartphones. Upload a PDF, optionally with up to 3 key results and a "next test due" reminder. **The upload stops if the name on the report doesn't match the account.** Print the QR card. Stats: reports this month, % opened. Managers add/disable staff. |
 | Doctor | `/doctor` | No account. Enter the patient's 6-digit code to see the full history for 60 minutes. If the patient has no smartphone, enter the ID from their card and a code is sent to the patient by SMS. |
 | Anyone with the card | `/e/<token>` | Emergency information only (only the fields the patient switched on). Every scan is logged. |
 | Founder | `/admin` | Key metrics (% of patients who opened a report, "not mine" flags, SMS used), add labs and their managers, pause labs, manage partner requests. |
@@ -19,7 +19,8 @@ Rules enforced in code:
 - Full history only with the patient's one-time code. Card shows only chosen emergency fields.
 - Every view is logged. Lost cards can be blocked.
 - Report files are encrypted with AES-256-GCM before they are written to disk. Codes and session tokens are stored only as hashes.
-- No medical advice anywhere in the product.
+- No medical advice anywhere in the product. Trends show the lab's own printed range only, no interpretation.
+- Reminder SMS go out the day before a test is due, only between 9 am and 8 pm Bangladesh time, and never name the test. The server checks every 15 minutes (set `REMINDERS_ENABLED=false` to turn it off on extra servers).
 
 **Roadmap (not in this release):** Premium and payments, family plan billing, BMDC doctor verification, direct lab-software integration, offline mode, AI Report Insight, insurance and telemedicine integration.
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { and, desc, eq, ne } from "drizzle-orm";
+import { and, asc, desc, eq, ne } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { getT } from "@/i18n/server";
 import { requirePatient } from "@/lib/session";
@@ -19,6 +19,13 @@ export default async function ReportsHome() {
     .where(and(eq(schema.documents.patientId, patient.id), ne(schema.documents.status, "deleted")))
     .orderBy(desc(schema.documents.reportDate), desc(schema.documents.createdAt));
 
+  const [nextReminder] = await db
+    .select({ title: schema.reminders.title, dueOn: schema.reminders.dueOn })
+    .from(schema.reminders)
+    .where(and(eq(schema.reminders.patientId, patient.id), eq(schema.reminders.status, "scheduled")))
+    .orderBy(asc(schema.reminders.dueOn))
+    .limit(1);
+
   const visible = docs.filter((d) => d.doc.status === "active");
   const used = visible.length;
   const full = used >= site.freeDocumentLimit;
@@ -33,20 +40,34 @@ export default async function ReportsHome() {
         </p>
       </section>
 
-      <section className="grid grid-cols-2 gap-3">
-        <Link href="/app/share" className="card flex flex-col gap-3 p-4 transition hover:shadow-md">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand">
-            <Icon name="share" />
-          </span>
-          <span className="text-[16px] font-semibold">{t.app.shareCta}</span>
-        </Link>
-        <Link href="/app/card" className="card flex flex-col gap-3 p-4 transition hover:shadow-md">
-          <span className="flex size-10 items-center justify-center rounded-xl bg-heart-50 text-heart">
-            <Icon name="card" />
-          </span>
-          <span className="text-[16px] font-semibold">{t.app.cardCta}</span>
-        </Link>
+      <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {(
+          [
+            ["/app/share", "share", t.app.shareCta, "bg-brand-50 text-brand"],
+            ["/app/card", "card", t.app.cardCta, "bg-heart-50 text-heart"],
+            ["/app/trends", "trend", t.app.trendsCta, "bg-brand-50 text-brand"],
+            ["/app/reminders", "bell", t.app.remindersCta, "bg-brand-50 text-brand"],
+          ] as const
+        ).map(([href, icon, label, tone]) => (
+          <Link key={href} href={href} className="card flex flex-col gap-3 p-4 transition hover:shadow-md">
+            <span className={`flex size-10 items-center justify-center rounded-xl ${tone}`}>
+              <Icon name={icon} />
+            </span>
+            <span className="text-[16px] font-semibold">{label}</span>
+          </Link>
+        ))}
       </section>
+
+      {nextReminder && (
+        <Link href="/app/reminders" className="card flex items-center gap-3.5 px-4 py-3.5 transition hover:shadow-md">
+          <Icon name="bell" className="size-5 text-brand" />
+          <span className="flex-1 text-[15px]">
+            <span className="text-muted">{t.app.nextDue}:</span> <span className="font-semibold">{nextReminder.title}</span>
+            <span className="text-muted"> · {formatDate(nextReminder.dueOn, lang)}</span>
+          </span>
+          <Icon name="chevron" className="size-5 text-[#c7c7cc]" />
+        </Link>
+      )}
 
       {full && !patient.autoCleanup && <Notice tone="warn">{t.app.storageFull}</Notice>}
 

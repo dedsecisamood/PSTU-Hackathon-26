@@ -14,18 +14,11 @@ export default async function Home() {
       <section className="overflow-hidden">
         <div className="container-x grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-[13px] font-medium text-brand-600">
-              <span className="size-1.5 rounded-full bg-brand" />
-              {h.eyebrow}
-            </p>
-            <h1 className="h-display mt-5 text-[44px] leading-[1.04] sm:text-[60px] lg:text-[68px]">{h.h1}</h1>
+            <h1 className="h-display text-[44px] leading-[1.04] sm:text-[60px] lg:text-[68px]">{h.h1}</h1>
             <p className="mt-6 max-w-[34rem] text-[19px] leading-relaxed text-ink-2 sm:text-[21px]">{h.sub}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/login" size="lg">
+            <div className="mt-9">
+              <ButtonLink href="/login" size="lg" className="w-full sm:w-auto">
                 {h.ctaPrimary}
-              </ButtonLink>
-              <ButtonLink href="/labs" size="lg" variant="secondary">
-                {h.ctaSecondary}
               </ButtonLink>
             </div>
             <p className="mt-5 max-w-md text-[14px] leading-relaxed text-muted">{h.ctaNote}</p>

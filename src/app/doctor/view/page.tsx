@@ -10,6 +10,8 @@ import { formatPhone } from "@/lib/phone";
 import { LogoMark } from "@/components/Logo";
 import { Badge, Icon } from "@/components/ui";
 import { endDoctorAccess } from "@/app/actions/doctor";
+import { loadSeries } from "@/lib/trends";
+import { TrendCard } from "@/components/TrendCard";
 
 export const metadata = { title: "Patient history", robots: { index: false } };
 
@@ -28,6 +30,7 @@ export default async function DoctorView() {
     .leftJoin(schema.institutions, eq(schema.documents.institutionId, schema.institutions.id))
     .where(and(eq(schema.documents.patientId, patient.id), eq(schema.documents.status, "active")))
     .orderBy(desc(schema.documents.reportDate), desc(schema.documents.createdAt));
+  const series = await loadSeries(patient.id);
 
   const facts = [
     [t.app.emergency.bloodGroup, ep?.bloodGroup],
@@ -71,6 +74,17 @@ export default async function DoctorView() {
                 </div>
               ))}
             </dl>
+          </section>
+        )}
+
+        {series.length > 0 && (
+          <section className="space-y-3">
+            <h2 className="px-1 text-[13px] font-semibold uppercase tracking-wider text-muted">{d.trends}</h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              {series.map((s) => (
+                <TrendCard key={s.key} s={s} t={t.app.trends} lang={lang} />
+              ))}
+            </div>
           </section>
         )}
 

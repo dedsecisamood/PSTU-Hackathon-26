@@ -7,6 +7,7 @@ import {
   boolean,
   integer,
   jsonb,
+  doublePrecision,
   index,
   uniqueIndex,
   primaryKey,
@@ -198,7 +199,7 @@ export const accessLogs = pgTable(
     patientId: uuid()
       .notNull()
       .references(() => patients.id, { onDelete: "cascade" }),
-    actor: text().$type<"emergency" | "doctor" | "lab" | "patient">().notNull(),
+    actor: text().$type<"emergency" | "doctor" | "lab" | "patient" | "link">().notNull(),
     actorLabel: text(),
     action: text()
       .$type<
@@ -212,6 +213,9 @@ export const accessLogs = pgTable(
         | "share_created"
         | "share_revoked"
         | "marked_not_mine"
+        | "view_shared_link"
+        | "link_created"
+        | "link_revoked"
       >()
       .notNull(),
     documentId: uuid(),
@@ -251,3 +255,66 @@ export const rateLimits = pgTable("rate_limits", {
   count: integer().notNull(),
   windowStart: timestamp({ withTimezone: true }).notNull(),
 });
+
+/** A test result value typed by the lab (or patient) so it can be shown as a trend. */
+export const results = pgTable(
+  "results",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    documentId: uuid()
+      .notNull()
+      .references(() => documents.id, { onDelete: "cascade" }),
+    patientId: uuid()
+      .notNull()
+      .references(() => patients.id, { onDelete: "cascade" }),
+    analyte: text().notNull(), // key from src/lib/analytes.ts, or "other:<name>"
+    label: text().notNull(),
+    value: doublePrecision().notNull(),
+    unit: text().notNull(),
+    refLow: doublePrecision(),
+    refHigh: doublePrecision(),
+    takenOn: date({ mode: "string" }).notNull(),
+    enteredBy: text().$type<"lab" | "patient">().notNull(),
+    createdAt: now(),
+  },
+  (t) => [index("results_patient").on(t.patientId, t.analyte, t.takenOn), index("results_document").on(t.documentId)],
+);
+
+/** "Your next test is due" SMS reminders. The SMS never names the test. */
+export const reminders = pgTable(
+  "reminders",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    patientId: uuid()
+      .notNull()
+      .references(() => patients.id, { onDelete: "cascade" }),
+    title: text().notNull(),
+    dueOn: date({ mode: "string" }).notNull(),
+    createdBy: text().$type<"lab" | "patient">().notNull(),
+    institutionId: uuid().references(() => institutions.id, { onDelete: "set null" }),
+    status: text().$type<"scheduled" | "sent" | "cancelled" | "failed">().notNull().default("scheduled"),
+    sentAt: timestamp({ withTimezone: true }),
+    createdAt: now(),
+  },
+  (t) => [index("reminders_due").on(t.status, t.dueOn), index("reminders_patient").on(t.patientId)],
+);
+
+/** A link that shows one report, for a limited time, to whoever the patient sends it to. */
+export const shareLinks = pgTable(
+  "share_links",
+  {
+    id: uuid().primaryKey().defaultRandom(),
+    documentId: uuid()
+      .notNull()
+      .references(() => documents.id, { onDelete: "cascade" }),
+    patientId: uuid()
+      .notNull()
+      .references(() => patients.id, { onDelete: "cascade" }),
+    tokenHash: text().notNull(),
+    expiresAt: timestamp({ withTimezone: true }).notNull(),
+    revokedAt: timestamp({ withTimezone: true }),
+    views: integer().notNull().default(0),
+    createdAt: now(),
+  },
+  (t) => [uniqueIndex("share_links_token").on(t.tokenHash), index("share_links_document").on(t.documentId)],
+);

@@ -5,7 +5,7 @@ import { requirePatient } from "@/lib/session";
 import { formatDateTime } from "@/lib/format";
 import { Icon, type IconName } from "@/components/ui";
 
-const actorIcon: Record<string, IconName> = { emergency: "card", doctor: "heart", lab: "lab", patient: "phone" };
+const actorIcon: Record<string, IconName> = { emergency: "card", doctor: "heart", lab: "lab", patient: "phone", link: "link" };
 
 export default async function ActivityPage() {
   const { t, lang } = await getT();

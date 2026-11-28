@@ -88,9 +88,12 @@ async function seedDemo() {
     })
     .where(eq(schema.emergencyProfiles.patientId, patient.id));
 
+  // Dummy values only, so the Test trends screen has something to draw.
   const reports = [
-    { title: "HbA1c", date: "2026-09-12" },
-    { title: "Complete Blood Count", date: "2026-11-20" },
+    { title: "HbA1c", date: "2026-03-10", result: { analyte: "hba1c", label: "HbA1c", value: 8.6, unit: "%", refLow: 4, refHigh: 5.6 } },
+    { title: "HbA1c", date: "2026-06-14", result: { analyte: "hba1c", label: "HbA1c", value: 8.1, unit: "%", refLow: 4, refHigh: 5.6 } },
+    { title: "HbA1c", date: "2026-09-12", result: { analyte: "hba1c", label: "HbA1c", value: 7.4, unit: "%", refLow: 4, refHigh: 5.6 } },
+    { title: "Complete Blood Count", date: "2026-11-20", result: { analyte: "hb", label: "Haemoglobin", value: 11.8, unit: "g/dL", refLow: 12, refHigh: 15.5 } },
   ];
   for (const r of reports) {
     const pdf = dummyPdf([
@@ -102,7 +105,7 @@ async function seedDemo() {
       "This file exists only to demonstrate e-Report.",
     ]);
     const stored = await saveFile(pdf);
-    await db.insert(schema.documents).values({
+    const [doc] = await db.insert(schema.documents).values({
       patientId: patient.id,
       institutionId: lab.id,
       source: "lab",
@@ -115,8 +118,16 @@ async function seedDemo() {
       mimeType: "application/pdf",
       sizeBytes: pdf.length,
       smsSentAt: new Date(),
-    });
+    }).returning();
+    await db.insert(schema.results).values({ ...r.result, documentId: doc.id, patientId: patient.id, takenOn: r.date, enteredBy: "lab" });
   }
+  await db.insert(schema.reminders).values({
+    patientId: patient.id,
+    title: "HbA1c",
+    dueOn: "2026-12-12",
+    createdBy: "lab",
+    institutionId: lab.id,
+  });
   console.log(`
 Demo data created (dummy only).
   Lab sign in:   /lab/login  manager@demo.lab / demo-password-1   (counter@demo.lab / demo-password-2)

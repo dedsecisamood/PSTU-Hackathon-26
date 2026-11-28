@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
 import { hashPassword } from "./crypto";
+import { startReminderJob } from "./reminders";
 
 export async function bootstrap() {
   if (process.env.NODE_ENV === "production") {
@@ -12,6 +13,7 @@ export async function bootstrap() {
     }
   }
   const db = await getDb();
+  startReminderJob();
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
   const password = process.env.ADMIN_PASSWORD;
   if (!email || !password) return;

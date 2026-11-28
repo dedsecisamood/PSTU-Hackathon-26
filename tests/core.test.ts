@@ -55,6 +55,8 @@ test("SMS never contains test names and Bangla fits in one segment", () => {
   assert.equal(smsSegments(smsTemplates.login("123456", "bn")), 1);
   assert.equal(smsSegments(bn), 1);
   assert.equal(smsSegments(smsTemplates.doctorCode("123456", "bn")), 1);
+  assert.equal(smsSegments(smsTemplates.reminderDue("bn")), 1);
+  assert.ok(!/hba1c|sugar|blood/i.test(smsTemplates.reminderDue("en")));
   assert.equal(smsSegments(smsTemplates.labLink("123456", "Popular Diagnostic Centre Barishal", "bn")), 1);
 });
 
@@ -62,4 +64,41 @@ test("uploads are typed by their bytes, not their name", () => {
   assert.equal(sniffMime(Buffer.from("%PDF-1.7\n")), "application/pdf");
   assert.equal(sniffMime(Buffer.from([0xff, 0xd8, 0xff, 0xe0])), "image/jpeg");
   assert.equal(sniffMime(Buffer.from("<html>")), null);
+});
+
+import { parseNumber, readResultRows } from "../src/lib/analytes";
+import { addMonths } from "../src/lib/reminders";
+
+test("result numbers accept Bangla digits and reject junk", () => {
+  assert.equal(parseNumber("7.2"), 7.2);
+  assert.equal(parseNumber("৭.২"), 7.2);
+  assert.equal(parseNumber("7,2"), 7.2);
+  assert.equal(parseNumber(""), null);
+  assert.equal(parseNumber("7.2 high"), null);
+});
+
+test("result rows: blank rows skipped, bad rows refused", () => {
+  const ok = new FormData();
+  ok.set("r0_analyte", "hba1c");
+  ok.set("r0_value", "6.9");
+  ok.set("r0_unit", "%");
+  ok.set("r0_low", "4");
+  ok.set("r0_high", "5.6");
+  assert.deepEqual(readResultRows(ok).rows[0], { analyte: "hba1c", label: "HbA1c", value: 6.9, unit: "%", refLow: 4, refHigh: 5.6 });
+  const bad = new FormData();
+  bad.set("r0_analyte", "");
+  bad.set("r0_value", "6.9");
+  assert.equal(readResultRows(bad).error, "invalid");
+  const reversed = new FormData();
+  reversed.set("r0_analyte", "hba1c");
+  reversed.set("r0_value", "6.9");
+  reversed.set("r0_low", "9");
+  reversed.set("r0_high", "4");
+  assert.equal(readResultRows(reversed).error, "invalid");
+});
+
+test("reminder months land on a real date", () => {
+  assert.equal(addMonths("2026-11-28", 3), "2027-02-28");
+  assert.equal(addMonths("2026-08-31", 6), "2027-02-28");
+  assert.equal(addMonths("2026-01-31", 1), "2026-02-28");
 });
