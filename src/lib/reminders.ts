@@ -68,7 +68,8 @@ const globalForJob = globalThis as unknown as { __reminderJob?: NodeJS.Timeout }
 
 /** Checks for due reminders every 15 minutes while the server runs. */
 export function startReminderJob() {
-  if (process.env.REMINDERS_ENABLED === "false" || globalForJob.__reminderJob) return;
+  // On Vercel there is no long-running server; Vercel Cron calls /api/cron/reminders instead.
+  if (process.env.VERCEL || process.env.REMINDERS_ENABLED === "false" || globalForJob.__reminderJob) return;
   const run = () => sendDueReminders().catch((e) => console.error("Reminder job failed:", e));
   setTimeout(run, 30_000).unref();
   globalForJob.__reminderJob = setInterval(run, 15 * 60_000);

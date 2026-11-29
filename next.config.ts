@@ -31,11 +31,12 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  output: "standalone",
+  // Docker/VPS builds use the standalone server; Vercel builds its own output.
+  output: process.env.VERCEL ? undefined : "standalone",
   poweredByHeader: false,
   serverExternalPackages: ["@electric-sql/pglite", "postgres"],
   experimental: {
-    serverActions: { bodySizeLimit: "12mb" },
+    serverActions: { bodySizeLimit: "4.5mb" },
   },
   turbopack: {
     root: __dirname,

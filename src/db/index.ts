@@ -28,9 +28,13 @@ async function create(): Promise<DB> {
     return db as unknown as DB;
   }
 
-  const client = postgres(url, { max: 10, prepare: false });
+  // On Vercel each function instance keeps one connection (Neon's pooler does the rest),
+  // and migrations run once at build time (`npm run db:migrate`), not on every cold start.
+  const serverless = Boolean(process.env.VERCEL);
+  const client = postgres(url, { max: serverless ? 1 : 10, prepare: false, idle_timeout: serverless ? 20 : undefined });
   const db = drizzlePg(client, { schema, casing: "snake_case" });
-  if (process.env.RUN_MIGRATIONS !== "false") await migratePg(db, { migrationsFolder });
+  const runMigrations = process.env.RUN_MIGRATIONS ? process.env.RUN_MIGRATIONS !== "false" : !serverless;
+  if (runMigrations) await migratePg(db, { migrationsFolder });
   return db;
 }
 

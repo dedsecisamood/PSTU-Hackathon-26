@@ -6,7 +6,22 @@ import { SubmitButton } from "@/components/forms";
 import { Icon, Notice } from "@/components/ui";
 import type { Dict } from "@/i18n/dict";
 
-const MAX = 10 * 1024 * 1024;
+const MAX = 4 * 1024 * 1024;
+const MAX_SIDE = 2000;
+
+/** Re-encodes large photos as JPEG, longest side 2000px. Returns the original if already small. */
+async function shrinkImage(file: File): Promise<File> {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bmp.width, bmp.height));
+  if (scale === 1 && file.size <= 1.5 * 1024 * 1024) return file;
+  const c = document.createElement("canvas");
+  c.width = Math.round(bmp.width * scale);
+  c.height = Math.round(bmp.height * scale);
+  c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
+  const blob = await new Promise<Blob | null>((res) => c.toBlob(res, "image/jpeg", 0.85));
+  if (!blob || blob.size >= file.size) return file;
+  return new File([blob], file.name.replace(/\.\w+$/, "") + ".jpg", { type: "image/jpeg" });
+}
 
 /**
  * Sharpness check: variance of the Laplacian on a downscaled greyscale copy.
@@ -56,18 +71,28 @@ export function AddForm({ t, kinds }: { t: Dict["app"]["add"]; kinds: Dict["app"
     setError(null);
     setPreview(null);
     if (!f) return;
-    if (f.size > MAX) return fail(t.tooBig);
     const pdf = f.type === "application/pdf";
     if (!pdf && !/^image\/(jpeg|png|webp)$/.test(f.type)) return fail(t.badType);
+    if (pdf && f.size > MAX) return fail(t.tooBig);
     if (!pdf) {
       setChecking(true);
       try {
         if ((await sharpness(f)) < BLUR_THRESHOLD) return fail(t.blurry);
+        // Phone photos are often 3-8 MB. Shrink them: faster on slow
+        // connections, and still sharp enough to read every line.
+        const small = await shrinkImage(f);
+        if (small !== f && input.current) {
+          const dt = new DataTransfer();
+          dt.items.add(small);
+          input.current.files = dt.files;
+          f = small;
+        }
       } catch {
         /* If the browser can't decode it, let the server decide. */
       } finally {
         setChecking(false);
       }
+      if (f.size > MAX) return fail(t.tooBig);
     }
     setPreview({ url: pdf ? undefined : URL.createObjectURL(f), name: f.name, pdf });
   }

@@ -80,7 +80,7 @@ export const en = {
     privacy: [
       { title: "You decide who sees it", body: "Your full history opens only with a code you give. No code, no access." },
       { title: "Every look is logged", body: "See who opened your record and when, right in the app." },
-      { title: "Locked and kept in Bangladesh", body: "Files are encrypted before they are stored, on servers in Bangladesh." },
+      { title: "Locked before it is stored", body: "Every report is encrypted before it is saved, and stays private to you." },
       { title: "Never sold", body: "We do not sell your data. Not to insurers. Not to anyone." },
     ],
 
@@ -318,7 +318,7 @@ export const en = {
       saving: "Saving…",
       blurry: "This photo looks blurry. Hold the phone steady, use good light and try again.",
       checking: "Checking the photo…",
-      tooBig: "This file is too large. The limit is 10 MB.",
+      tooBig: "This file is too large. The limit is 4 MB.",
       badType: "Please choose a photo (JPG, PNG) or a PDF.",
       full: "Your free space is full (20 documents). Remove a document first, or turn on auto-cleanup in Settings.",
     },
@@ -515,7 +515,7 @@ export const en = {
     send: "Upload and notify patient",
     sending: "Uploading…",
     nameMismatch: "The name on the report doesn't match this e-Report account. Upload stopped. Check you chose the right patient.",
-    pdfOnly: "Please upload the report as a PDF (max 10 MB).",
+    pdfOnly: "Please upload the report as a PDF (max 4 MB).",
     sent: "Done. The patient has been notified by SMS.",
     newTitle: "New e-Report ID",
     newSub: "Ask the patient first. Create an ID only with their permission.",
@@ -624,7 +624,7 @@ export const bn: Dict = {
     privacy: [
       { title: "কে দেখবে, আপনি ঠিক করবেন", body: "আপনার দেওয়া কোড ছাড়া পুরো ইতিহাস খোলে না। কোড নেই, দেখাও নেই।" },
       { title: "প্রতিটি দেখা রেকর্ড হয়", body: "কে কখন আপনার রেকর্ড খুলেছে, অ্যাপেই দেখতে পাবেন।" },
-      { title: "তালাবদ্ধ, রাখা হয় বাংলাদেশেই", body: "ফাইল এনক্রিপ্ট করে বাংলাদেশের সার্ভারে রাখা হয়।" },
+      { title: "রাখার আগেই তালাবদ্ধ", body: "প্রতিটি রিপোর্ট সেভ করার আগে এনক্রিপ্ট করা হয়, আর থাকে শুধু আপনার জন্য।" },
       { title: "কখনো বিক্রি হয় না", body: "আমরা আপনার তথ্য বিক্রি করি না। বিমা কোম্পানিকেও না, কাউকেই না।" },
     ],
 
@@ -862,7 +862,7 @@ export const bn: Dict = {
       saving: "সেভ হচ্ছে…",
       blurry: "ছবিটি ঝাপসা মনে হচ্ছে। ফোন স্থির রাখুন, ভালো আলোতে আবার তুলুন।",
       checking: "ছবি দেখা হচ্ছে…",
-      tooBig: "ফাইলটি অনেক বড়। সর্বোচ্চ ১০ MB।",
+      tooBig: "ফাইলটি অনেক বড়। সর্বোচ্চ ৪ MB।",
       badType: "ছবি (JPG, PNG) অথবা PDF বাছুন।",
       full: "আপনার ফ্রি জায়গা পূর্ণ (২০টি ডকুমেন্ট)। আগে একটি মুছুন, অথবা সেটিংসে অটো-ক্লিনআপ চালু করুন।",
     },
@@ -1055,7 +1055,7 @@ export const bn: Dict = {
     send: "আপলোড করে রোগীকে জানান",
     sending: "আপলোড হচ্ছে…",
     nameMismatch: "রিপোর্টের নাম এই e-Report অ্যাকাউন্টের নামের সাথে মিলছে না। আপলোড থামানো হয়েছে। সঠিক রোগী বেছেছেন কিনা দেখুন।",
-    pdfOnly: "রিপোর্টটি PDF হিসেবে আপলোড করুন (সর্বোচ্চ ১০ MB)।",
+    pdfOnly: "রিপোর্টটি PDF হিসেবে আপলোড করুন (সর্বোচ্চ ৪ MB)।",
     sent: "হয়ে গেছে। রোগীকে SMS-এ জানানো হয়েছে।",
     newTitle: "নতুন e-Report আইডি",
     newSub: "আগে রোগীকে জিজ্ঞেস করুন। শুধু তাঁর অনুমতি নিয়েই আইডি খুলুন।",

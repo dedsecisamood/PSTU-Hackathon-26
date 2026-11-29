@@ -19,7 +19,7 @@ export default function Privacy() {
         <li>Nobody sees your full history unless you give them a one-time code.</li>
         <li>Your card shows only the emergency information you choose.</li>
         <li>Every view of your record is logged, and you can see the log.</li>
-        <li>We store files encrypted, on servers in Bangladesh.</li>
+        <li>We encrypt every file before we store it.</li>
         <li>We never sell your data.</li>
         <li>e-Report does not give medical advice.</li>
       </ul>
@@ -48,7 +48,7 @@ export default function Privacy() {
       <h2>How we protect your data</h2>
       <ul>
         <li>Report files are encrypted before they are stored.</li>
-        <li>Data is hosted in Bangladesh.</li>
+        <li>Your data is stored with our cloud providers, Vercel and Neon, in their Singapore region. Report files are encrypted before they are stored there.</li>
         <li>Codes and session keys are stored only as secure hashes.</li>
       </ul>
 

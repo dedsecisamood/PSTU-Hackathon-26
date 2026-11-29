@@ -49,6 +49,18 @@ npm test
 npm run build
 ```
 
+## Live on Vercel
+
+Production: **https://ereport-bd.vercel.app** (Vercel project `ereport`, region Singapore `sin1`).
+
+- **Database:** Neon Postgres (free plan, `ap-southeast-1`), connected through the Vercel Marketplace. Migrations run during each build (`npm run db:migrate`, see `vercel.json`).
+- **Files:** private Vercel Blob store `ereport-files` (`sin1`). Every file is encrypted with `FILE_ENCRYPTION_KEY` before upload.
+- **Reminders:** Vercel Cron calls `/api/cron/reminders` daily at 04:00 UTC (10:00 Bangladesh time), authorised with `CRON_SECRET`.
+- **Deploys:** every push to `main` deploys automatically (the project is connected to the GitHub repository). Manual: `vercel deploy --prod`.
+- **Uploads** are limited to 4 MB (Vercel's request limit). Phone photos are shrunk in the browser before upload.
+
+Production settings live in Vercel → ereport → Settings → Environment Variables: `APP_URL`, `APP_SECRET`, `FILE_ENCRYPTION_KEY`, `CRON_SECRET`, `SMS_DRIVER`, plus `SMSNETBD_API_KEY` and `ADMIN_EMAIL` / `ADMIN_PASSWORD` once set. Database and Blob variables are added by the integrations.
+
 ## Deploy (Bangladesh VPS)
 
 Patient data is hosted in Bangladesh. One VPS with Docker runs Postgres, the app and Caddy (automatic HTTPS):

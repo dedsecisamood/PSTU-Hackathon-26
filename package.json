@@ -11,10 +11,12 @@
     "db:generate": "drizzle-kit generate",
     "seed:admin": "tsx --conditions=react-server --env-file-if-exists=.env scripts/seed.ts admin",
     "seed:demo": "tsx --conditions=react-server --env-file-if-exists=.env scripts/seed.ts demo",
-    "test": "tsx --conditions=react-server --test tests/*.test.ts"
+    "test": "tsx --conditions=react-server --test tests/*.test.ts",
+    "db:migrate": "tsx --conditions=react-server scripts/migrate.ts"
   },
   "dependencies": {
     "@electric-sql/pglite": "^0.6.1",
+    "@vercel/blob": "^2.9.0",
     "drizzle-orm": "^0.45.4",
     "next": "16.4.6",
     "postgres": "^4.1.1",
