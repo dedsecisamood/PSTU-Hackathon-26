@@ -23,7 +23,7 @@ export async function IdCard({
   });
   return (
     <div className="id-card relative aspect-[85.6/54] w-full max-w-[400px] overflow-hidden rounded-[18px] bg-white p-[5%] shadow-[var(--shadow-lift)] ring-1 ring-black/5 print:shadow-none">
-      <div className="absolute inset-x-0 bottom-0 h-[4%] bg-heart" />
+      <div className="absolute inset-x-0 bottom-0 h-[4%] bg-pink" />
       <div className="flex h-full gap-[5%]">
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-center gap-1.5">

@@ -57,7 +57,7 @@ export default async function LabsPage() {
         </div>
       </section>
 
-      <section className="bg-[#0b0b0c] text-white">
+      <section className="bg-navy text-white">
         <div className="container-x py-20 sm:py-24">
           <Icon name="shield" className="size-9 text-sky" />
           <h2 className="h-display mt-5 max-w-3xl text-[30px] leading-tight !text-white sm:text-[40px]">{l.safetyTitle}</h2>

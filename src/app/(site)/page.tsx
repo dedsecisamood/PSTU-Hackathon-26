@@ -14,7 +14,10 @@ export default async function Home() {
       <section className="overflow-hidden">
         <div className="container-x grid items-center gap-14 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.1fr_1fr] lg:pb-28">
           <div>
-            <h1 className="h-display text-[44px] leading-[1.04] sm:text-[60px] lg:text-[68px]">{h.h1}</h1>
+            <h1 className="h-display text-[44px] leading-[1.04] sm:text-[60px] lg:text-[68px]">
+              {h.h1.replace(h.h1Accent, "")}
+              <span className="text-brand">{h.h1Accent}</span>
+            </h1>
             <p className="mt-6 max-w-[34rem] text-[19px] leading-relaxed text-ink-2 sm:text-[21px]">{h.sub}</p>
             <div className="mt-9">
               <ButtonLink href="/login" size="lg" className="w-full sm:w-auto">
@@ -99,7 +102,7 @@ export default async function Home() {
       </section>
 
       {/* Privacy */}
-      <section className="bg-[#0b0b0c] text-white">
+      <section className="bg-navy text-white">
         <div className="container-x py-20 sm:py-28">
           <h2 className="h-display text-[34px] !text-white sm:text-[48px]">{h.privacyTitle}</h2>
           <p className="mt-4 max-w-2xl text-[19px] leading-relaxed text-white/70">{h.privacySub}</p>

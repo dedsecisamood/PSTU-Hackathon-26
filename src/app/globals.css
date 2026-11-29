@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 /*
- * e-Report design tokens. Apple-like restraint: white space, one blue,
- * a red kept for emergencies, near-black text, soft grey panels.
+ * e-Report design tokens: white, blue and pink, taken from the logo.
+ *  - Logo colours (#4EB8FC blue, #A8EAFC sky, #FF1E72 pink) are used for
+ *    decoration: marks, stripes, tints.
+ *  - Text and buttons use deeper shades of the same hues so they pass
+ *    WCAG AA on white (blue 4.7:1, pink 5.0:1).
  */
 @theme {
   --color-ink: #1d1d1f;
@@ -10,13 +13,16 @@
   --color-muted: #6e6e73;
   --color-line: #d2d2d7;
   --color-hair: #e8e8ed;
-  --color-panel: #f5f5f7;
-  --color-brand: #2f7fc1;
-  --color-brand-600: #256aa3;
-  --color-brand-50: #eef6fc;
-  --color-sky: #a9d4f0;
-  --color-heart: #ef4b5f;
-  --color-heart-50: #fdeef0;
+  --color-panel: #f5f8fb;
+  --color-brand: #0a78c2;
+  --color-brand-600: #0866a6;
+  --color-brand-400: #4eb8fc;
+  --color-brand-50: #ebf7fe;
+  --color-sky: #a8eafc;
+  --color-navy: #0048ae;
+  --color-heart: #d9105a;
+  --color-pink: #ff1e72;
+  --color-heart-50: #ffecf3;
   --color-ok: #1f8a4c;
   --color-ok-50: #eaf6ee;
   --color-warn: #a15c00;

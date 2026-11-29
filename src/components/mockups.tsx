@@ -70,7 +70,7 @@ export async function CardMock({ t, name = "Ayesha Rahman", id = "ER-7K3M9Q" }: 
   const svg = await QRCode.toString(`${site.url}/help`, { type: "svg", margin: 0, color: { dark: "#1d1d1f", light: "#0000" } });
   return (
     <div className="relative aspect-[85.6/54] w-full max-w-[400px] overflow-hidden rounded-[18px] bg-white p-5 shadow-[var(--shadow-lift)] ring-1 ring-black/5">
-      <div className="absolute inset-x-0 bottom-0 h-2 bg-heart" />
+      <div className="absolute inset-x-0 bottom-0 h-2 bg-pink" />
       <div className="flex h-full gap-4">
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-center gap-1.5">
